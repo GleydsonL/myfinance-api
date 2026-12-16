@@ -38,6 +38,38 @@ app.get("/despesas", async (req, res) => {
   const despesas = await Despesa.find();
   res.json(despesas);
 });
+// Editar despesa
+app.put("/despesas/:id", async (req, res) => {
+  try {
+    const despesa = await Despesa.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+
+    if (!despesa) {
+      return res.status(404).json({ erro: "Despesa não encontrada" });
+    }
+
+    res.json(despesa);
+  } catch (erro) {
+    res.status(400).json({ erro: "Erro ao editar despesa" });
+  }
+});
+// Excluir despesa
+app.delete("/despesas/:id", async (req, res) => {
+  try {
+    const despesa = await Despesa.findByIdAndDelete(req.params.id);
+
+    if (!despesa) {
+      return res.status(404).json({ erro: "Despesa não encontrada" });
+    }
+
+    res.json({ mensagem: "Despesa excluída com sucesso" });
+  } catch (erro) {
+    res.status(400).json({ erro: "Erro ao excluir despesa" });
+  }
+});
 
 // Consultar total gasto
 app.get("/despesas/total", async (req, res) => {
